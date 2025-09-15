@@ -1,4 +1,3 @@
-// Aguarda o carregamento da página
 document.addEventListener("DOMContentLoaded", () => {
   carregarDashboard();
   configurarFiltro();
@@ -33,10 +32,10 @@ function formatarDataParaISO(dataBR) {
 // Função principal para carregar tudo
 // ===============================
 function carregarDashboard(inicio = null, fim = null) {
-  let url = "http://127.0.0.1:5000/vendas";
+  let url = "https://dashboard-backend-qzyw.onrender.com/vendas";
 
   if (inicio && fim) {
-    url += `?inicio=${inicio}&fim=${fim}`;
+    url = `https://dashboard-backend-qzyw.onrender.com/filtro?inicio=${inicio}&fim=${fim}`;
   }
 
   fetch(url)
@@ -47,14 +46,12 @@ function carregarDashboard(inicio = null, fim = null) {
         atualizarTotais(dados);
         atualizarTabela(dados);
         atualizarGrafico(dados);
-
         preencherFiltroProdutos(dados);
       } else {
         mostrarErro(resposta.mensagem || "Erro ao carregar vendas");
       }
     })
     .catch((error) => mostrarErro("Erro ao conectar com o servidor: " + error));
-  preencherFiltroProdutos(dados);
 }
 
 // ===============================
@@ -91,6 +88,7 @@ function atualizarTabela(dados) {
     tabela.appendChild(row);
   });
 }
+
 // ===============================
 // Preencher filtro de produtos
 // ===============================
@@ -184,27 +182,7 @@ function configurarFiltro() {
     carregarDashboard(inicio, fim);
   });
 }
-// Função para aplicar o filtro de período
-document.getElementById("formFiltro").addEventListener("submit", function (e) {
-  e.preventDefault();
 
-  const inicio = document.getElementById("dataInicio").value;
-  const fim = document.getElementById("dataFim").value;
-
-  fetch(`http://127.0.0.1:5000/filtro?inicio=${inicio}&fim=${fim}`)
-    .then((response) => response.json())
-    .then((resposta) => {
-      if (resposta.status === "sucesso") {
-        const dados = resposta.dados;
-        atualizarTotais(dados);
-        atualizarTabela(dados);
-        atualizarGrafico(dados);
-      } else {
-        mostrarErro(resposta.mensagem || "Erro ao aplicar filtro.");
-      }
-    })
-    .catch((error) => mostrarErro("Erro ao conectar com o servidor: " + error));
-});
 // ===============================
 // Filtro por produto
 // ===============================
@@ -213,7 +191,7 @@ document
   .addEventListener("change", function () {
     const produtoSelecionado = this.value;
 
-    fetch("http://127.0.0.1:5000/vendas")
+    fetch("https://dashboard-backend-qzyw.onrender.com/vendas")
       .then((response) => response.json())
       .then((resposta) => {
         if (resposta.status === "sucesso") {
