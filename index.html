@@ -3,14 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Profissional</title>
+    <title>Dashboard de Vendas</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
   <body>
-    <div id="alerta-erro" class="alerta-erro" style="display: none">
+    <!-- Barra de erro -->
+    <div id="barraErro" class="alerta-erro" style="display: none">
       ⚠️ Erro ao carregar dados do servidor. Tente novamente mais tarde.
     </div>
+
     <!-- Cabeçalho -->
     <header>
       <h1>📊 Dashboard de Vendas</h1>
@@ -32,19 +34,22 @@
       <!-- Gráfico -->
       <section id="graficos">
         <h2>Análise de Vendas</h2>
+
         <!-- Filtro por produto -->
         <div class="filtro-container">
           <label for="filtroProduto">Filtrar por produto:</label>
           <select id="filtroProduto">
             <option value="todos">Todos</option>
-            <!-- Produtos serão preenchidos via JS -->
+            <!-- preenchido dinamicamente pelo JS -->
           </select>
         </div>
 
+        <!-- Gráfico -->
         <div class="grafico-container">
           <canvas id="graficoBarras"></canvas>
         </div>
       </section>
+
       <!-- Filtro de Período -->
       <section id="filtro">
         <h2>Filtrar por Período</h2>
@@ -55,11 +60,11 @@
           <label for="dataFim">Até:</label>
           <input type="date" id="dataFim" name="dataFim" required />
 
-          <button type="submit">Aplicar</button>
+          <button type="submit" id="btnFiltrar">Aplicar</button>
         </form>
       </section>
 
-      <!-- Tabela -->
+      <!-- Lista de Vendas -->
       <section id="lista">
         <h2>Lista de Vendas</h2>
         <table>
@@ -72,7 +77,7 @@
             </tr>
           </thead>
           <tbody id="tabelaVendas">
-            <!-- Preenchido dinamicamente pelo JS -->
+            <!-- preenchido dinamicamente pelo JS -->
           </tbody>
         </table>
       </section>
@@ -80,10 +85,10 @@
 
     <!-- Rodapé -->
     <footer>
-      <p>Dashboard desenvolvido por William 🚀</p>
+      <p>Dashboard desenvolvido para portfólio profissional 🚀</p>
     </footer>
 
     <!-- JS -->
-    <script src="assets/js/script.js" defer></script>
+    <script src="assets/js/script.js"></script>
   </body>
 </html>
